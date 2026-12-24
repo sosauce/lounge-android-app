@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lounge</string>
+
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Retry</string>
+    <string name="clear">Clear</string>
+
+    <string name="login_title">Welcome to the Lounge</string>
+    <string name="login_description">Sign in to your own private cloud.</string>
+    <string name="server_url">Server address</string>
+    <string name="server_url_placeholder">https://lounge.tailnet.ts.net</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign in</string>
+    <string name="error_server_url">Enter a valid https:// address</string>
+
+    <string name="error_network">Can\'t reach your server. Is Tailscale connected?</string>
+    <string name="error_certificate">The server\'s certificate isn\'t trusted</string>
+    <string name="error_unexpected">Something unexpected happened</string>
+    <string name="error_not_signed_in">You\'re not signed in</string>
+    <string name="error_http">Server error (%1$d)</string>
+
+    <string name="search">Search</string>
+    <string name="search_hint">Search your files</string>
+    <string name="sort">Sort</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_updated">Last modified</string>
+    <string name="sort_size">Size</string>
+    <string name="ascending">Ascending</string>
+    <string name="descending">Descending</string>
+    <string name="show_grid">Show as grid</string>
+    <string name="show_list">Show as list</string>
+    <string name="add">Add</string>
+    <string name="close_menu">Close menu</string>
+    <string name="upload_files">Upload files</string>
+    <string name="new_folder">New folder</string>
+    <string name="create">Create</string>
+    <string name="folder">Folder</string>
+    <string name="item_details">%1$s · %2$s</string>
+    <plurals name="item_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+
+    <string name="empty_folder">Nothing playing here</string>
+    <string name="empty_folder_description">Upload a file or create a folder to get started.</string>
+    <string name="empty_search">No matches</string>
+    <string name="empty_search_description">Try another name.</string>
+    <string name="load_failed">Couldn\'t load this</string>
+
+    <string name="select">Select</string>
+    <string name="clear_selection">Clear selection</string>
+    <string name="select_all">Select all</string>
+    <string name="unselect_all">Unselect all</string>
+    <string name="download">Download</string>
+    <string name="rename">Rename</string>
+    <string name="move">Move</string>
+    <string name="move_to_trash">Move to trash</string>
+    <string name="name">Name</string>
+    <plurals name="moved_to_trash">
+        <item quantity="one">%d item moved to trash</item>
+        <item quantity="other">%d items moved to trash</item>
+    </plurals>
+    <plurals name="downloading">
+        <item quantity="one">Downloading %d file</item>
+        <item quantity="other">Downloading %d files</item>
+    </plurals>
+    <plurals name="uploading">
+        <item quantity="one">Uploading %d file</item>
+        <item quantity="other">Uploading %d files</item>
+    </plurals>
+
+    <string name="choose_folder">Choose a folder</string>
+    <string name="move_here">Move here</string>
+    <string name="upload_here">Upload here</string>
+    <string name="empty_picker">No folders here</string>
+    <string name="empty_picker_description">You can still use this location.</string>
+
+    <string name="trash">Trash</string>
+    <string name="trash_description">Restore or delete files for good</string>
+    <string name="empty_trash">Empty trash</string>
+    <string name="empty_trash_confirmation">Everything in the trash will be deleted forever. This can\'t be undone.</string>
+    <string name="trash_is_empty">The trash is empty</string>
+    <string name="trash_is_empty_description">Deleted files show up here.</string>
+    <string name="restore">Restore</string>
+    <string name="delete_forever">Delete forever</string>
+    <plurals name="delete_forever_confirmation">
+        <item quantity="one">%d item will be deleted forever. This can\'t be undone.</item>
+        <item quantity="other">%d items will be deleted forever. This can\'t be undone.</item>
+    </plurals>
+
+    <string name="transfers">Transfers</string>
+    <string name="transfers_description">Uploads and downloads</string>
+    <string name="no_transfers">No transfers</string>
+    <string name="no_transfers_description">Uploads and downloads show up here.</string>
+    <string name="clear_finished">Clear finished</string>
+    <string name="transfer_waiting">Waiting</string>
+    <string name="transfer_uploading">Uploading · %1$s of %2$s</string>
+    <string name="transfer_downloading">Downloading · %1$s of %2$s</string>
+    <string name="transfer_uploaded">Uploaded · %1$s</string>
+    <string name="transfer_downloaded">Saved to Downloads/Lounge · %1$s</string>
+    <string name="transfer_cancelled">Cancelled</string>
+    <string name="transfer_file_unreadable">The file can\'t be read anymore</string>
+    <string name="transfer_file_changed">The file changed during the transfer</string>
+    <string name="transfer_cannot_save">Couldn\'t save to Downloads. Is the storage full?</string>
+    <string name="no_app_to_open">No app can open this file</string>
+    <string name="storage_permission_denied">Lounge needs storage access to save downloads</string>
+
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="seek">Playback position</string>
+    <string name="preview_failed_description">Download it to open it in another app.</string>
+    <string name="pdf_page">Page %1$d of %2$d</string>
+
+    <string name="settings">Settings</string>
+    <string name="storage">Storage</string>
+    <string name="storage_used">%1$s used</string>
+    <string name="storage_free">%1$s free of %2$s</string>
+    <string name="library">Library</string>
+    <string name="server">Server</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sign_out_confirmation">Unfinished transfers will be cancelled.</string>
+</resources>
