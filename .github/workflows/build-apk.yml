@@ -35,9 +35,6 @@ jobs:
       - name: Build Release APK
         run: ./gradlew assembleRelease --parallel --no-daemon --no-build-cache
 
-      - name: Rename APK
-        run: mv app/build/outputs/apk/release/*.apk app/build/outputs/apk/release/app-release.apk
-
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
