@@ -143,7 +143,7 @@ private fun tonalButtonColors() = ButtonDefaults.buttonColors(
     contentColor = contentColorFor(MaterialTheme.colorScheme.surfaceContainerHigh)
 )
 
-private fun connectedShape(isFirst: Boolean, isLast: Boolean): RoundedCornerShape {
+fun connectedShape(isFirst: Boolean, isLast: Boolean): RoundedCornerShape {
     val start = if (isFirst) 50.dp else 4.dp
     val end = if (isLast) 50.dp else 4.dp
     return RoundedCornerShape(topStart = start, bottomStart = start, topEnd = end, bottomEnd = end)

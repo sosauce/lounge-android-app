@@ -39,6 +39,7 @@ private const val REMOTE_CLEANUP_TIMEOUT_MS = 5_000L
 class TransferManager(
     private val context: Context,
     private val api: LoungeApi,
+    private val macTransfers: MacTransfers,
     private val store: TransferStore,
     private val downloadsFolder: DownloadsFolder,
     private val scope: CoroutineScope
@@ -75,10 +76,10 @@ class TransferManager(
         }
     }
 
-    suspend fun upload(uris: List<Uri>, parentId: String?) = withContext(Dispatchers.IO) {
+    suspend fun upload(uris: List<Uri>, parentId: String?, isOnMac: Boolean = false) = withContext(Dispatchers.IO) {
         val uploads = mutableListOf<Transfer>()
         try {
-            uris.forEach { uploads += prepareUpload(it, parentId) }
+            uris.forEach { uploads += prepareUpload(it, parentId).copy(isOnMac = isOnMac) }
             store.add(uploads)
         } catch (exception: Exception) {
             uploads.forEach { releaseSource(it.task as TransferTask.Upload) }
@@ -87,14 +88,15 @@ class TransferManager(
         uploads.forEach { enqueue(it.id) }
     }
 
-    suspend fun download(items: List<Item>) {
+    suspend fun download(items: List<Item>, isOnMac: Boolean = false) {
         val downloads = items.filterNot { it.isFolder }.map { item ->
             Transfer(
                 id = UUID.randomUUID().toString(),
                 name = item.name,
                 mimeType = item.mimeType ?: mimeTypeFromName(item.name),
                 size = item.size,
-                task = TransferTask.Download(item.id, item.updatedAt)
+                task = TransferTask.Download(item.id, item.updatedAt),
+                isOnMac = isOnMac
             )
         }
         store.add(downloads)
@@ -122,6 +124,10 @@ class TransferManager(
     suspend fun cancelAll() {
         workManager.cancelAllWorkByTag(WORK_TAG).await()
         discard(store.all())
+    }
+
+    suspend fun cancelUnfinishedOnMac() {
+        store.all().filter { it.isOnMac && !it.isDone }.forEach { cancel(it) }
     }
 
     suspend fun releaseSource(upload: TransferTask.Upload) = withContext(Dispatchers.IO) {
@@ -154,9 +160,18 @@ class TransferManager(
         }
         store.remove(transfers.map { it.id }.toSet())
         withTimeoutOrNull(REMOTE_CLEANUP_TIMEOUT_MS) {
-            unfinished.mapNotNull { (it.task as? TransferTask.Upload)?.uploadId }.forEach { uploadId ->
-                suspendRunCatching { api.cancelUpload(uploadId) }
+            unfinished.forEach { transfer ->
+                val upload = transfer.task as? TransferTask.Upload ?: return@forEach
+                suspendRunCatching { discardRemoteUpload(transfer, upload) }
             }
+        }
+    }
+
+    private suspend fun discardRemoteUpload(transfer: Transfer, upload: TransferTask.Upload) {
+        if (transfer.isOnMac) {
+            macTransfers.discardUpload(transfer.id, upload.parentId.orEmpty())
+        } else {
+            upload.uploadId?.let { api.cancelUpload(it) }
         }
     }
 

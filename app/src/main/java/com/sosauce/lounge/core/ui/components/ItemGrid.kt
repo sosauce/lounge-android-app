@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import com.sosauce.lounge.R
 import com.sosauce.lounge.core.network.Item
 import com.sosauce.lounge.core.utils.details
+import com.sosauce.lounge.core.utils.kind
 import com.sosauce.nekobites.animations.bouncySpec
 import com.sosauce.nekobites.components.AnimatedSelectedIcon
 import com.sosauce.nekobites.helpers.rememberInteractionSource
@@ -60,7 +61,8 @@ fun ItemGrid(
     contentPadding: PaddingValues,
     header: @Composable () -> Unit,
     placeholder: (@Composable () -> Unit)?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    hasThumbnails: Boolean = true
 ) {
     LazyVerticalGrid(
         columns = if (isGrid) GridCells.Adaptive(150.dp) else GridCells.Fixed(1),
@@ -76,6 +78,7 @@ fun ItemGrid(
                     ItemTile(
                         item = item,
                         isSelected = isSelected(item),
+                        hasThumbnails = hasThumbnails,
                         onClick = { onClick(item) },
                         onLongClick = { onLongClick(item) },
                         modifier = Modifier.animateItem()
@@ -84,6 +87,7 @@ fun ItemGrid(
                     ItemRow(
                         item = item,
                         isSelected = isSelected(item),
+                        hasThumbnails = hasThumbnails,
                         onClick = { onClick(item) },
                         onLongClick = { onLongClick(item) },
                         modifier = Modifier.animateItem()
@@ -99,6 +103,7 @@ fun ItemGrid(
 private fun ItemRow(
     item: Item,
     isSelected: Boolean,
+    hasThumbnails: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -115,6 +120,7 @@ private fun ItemRow(
             AnimatedSelectedIcon(isSelected) {
                 ItemThumbnail(
                     item = item,
+                    hasThumbnail = hasThumbnails && item.kind.hasThumbnail,
                     modifier = Modifier
                         .size(50.dp)
                         .clip(RoundedCornerShape(16.dp))
@@ -128,6 +134,7 @@ private fun ItemRow(
 private fun ItemTile(
     item: Item,
     isSelected: Boolean,
+    hasThumbnails: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -159,6 +166,7 @@ private fun ItemTile(
         Column {
             ItemThumbnail(
                 item = item,
+                hasThumbnail = hasThumbnails && item.kind.hasThumbnail,
                 iconSize = 44.dp,
                 modifier = Modifier
                     .fillMaxWidth()

@@ -154,7 +154,9 @@ fun BrowseScreen(
                         onNavigateUp = onNavigateUp.takeIf { viewModel.folder != null },
                         onSort = viewModel::sortBy,
                         onToggleLayout = viewModel::toggleLayout,
-                        onNavigate = onNavigate
+                        onSearch = { onNavigate(Screen.Search) },
+                        onNavigate = onNavigate,
+                        onOpenMac = { onNavigate(Screen.MacFolder()) }.takeIf { viewModel.folder == null }
                     )
                 }
             }
@@ -214,7 +216,7 @@ fun BrowseScreen(
 }
 
 @Composable
-private fun BrowseHeader(title: String, itemCount: Int) {
+fun BrowseHeader(title: String, itemCount: Int) {
     Column(Modifier.padding(horizontal = 20.dp, vertical = 24.dp)) {
         Text(
             text = title,
@@ -255,7 +257,7 @@ private fun placeholderFor(state: BrowseState, viewModel: BrowseViewModel): (@Co
 }
 
 @Composable
-private fun SearchPlaceholder(hasQuery: Boolean) {
+fun SearchPlaceholder(hasQuery: Boolean) {
     if (hasQuery) {
         NoXFound(
             headlineText = R.string.empty_search,
@@ -265,7 +267,7 @@ private fun SearchPlaceholder(hasQuery: Boolean) {
     }
 }
 
-private fun Item.nameSelection(): TextRange {
+fun Item.nameSelection(): TextRange {
     val extensionStart = name.lastIndexOf('.')
     return TextRange(0, if (isFolder || extensionStart <= 0) name.length else extensionStart)
 }

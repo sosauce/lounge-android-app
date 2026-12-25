@@ -17,11 +17,15 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.sosauce.lounge.features.browse.BrowseScreen
 import com.sosauce.lounge.features.browse.BrowseViewModel
+import com.sosauce.lounge.features.mac.MacBrowseScreen
+import com.sosauce.lounge.features.mac.MacBrowseViewModel
+import com.sosauce.lounge.features.mac.MacSettingsScreen
 import com.sosauce.lounge.features.picker.FolderPickerScreen
 import com.sosauce.lounge.features.picker.FolderPickerViewModel
 import com.sosauce.lounge.features.preview.PreviewScreen
 import com.sosauce.lounge.features.preview.PreviewViewModel
 import com.sosauce.lounge.features.settings.SettingsScreen
+import com.sosauce.lounge.features.terminal.TerminalScreen
 import com.sosauce.lounge.features.transfers.TransfersScreen
 import com.sosauce.lounge.features.trash.TrashScreen
 import org.koin.compose.viewmodel.koinViewModel
@@ -69,6 +73,23 @@ fun Navigation(startScreen: Screen, onShared: () -> Unit) {
             entry<Screen.Preview> { screen ->
                 PreviewScreen(
                     viewModel = koinViewModel<PreviewViewModel> { parametersOf(screen) },
+                    onNavigateUp = { navigateUp() }
+                )
+            }
+            entry<Screen.MacFolder> { screen ->
+                MacBrowseScreen(
+                    viewModel = koinViewModel<MacBrowseViewModel> { parametersOf(screen) },
+                    onNavigate = { navigate(it) },
+                    onNavigateUp = { navigateUp() }
+                )
+            }
+            entry<Screen.MacSettings> {
+                MacSettingsScreen(viewModel = koinViewModel(), onNavigateUp = { navigateUp() })
+            }
+            entry<Screen.MacTerminal> {
+                TerminalScreen(
+                    viewModel = koinViewModel(),
+                    onSetUpMac = { navigate(Screen.MacSettings) },
                     onNavigateUp = { navigateUp() }
                 )
             }

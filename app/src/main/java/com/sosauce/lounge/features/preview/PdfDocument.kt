@@ -16,6 +16,8 @@ private const val MAX_BITMAP_SIDE = 4096f
 
 fun Context.pdfCacheFolder(): File = File(cacheDir, "pdf")
 
+fun Context.macCacheFolder(): File = File(cacheDir, "mac")
+
 class PdfDocument(file: File) {
     private val renderer = PdfRenderer(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY))
     private val mutex = Mutex()

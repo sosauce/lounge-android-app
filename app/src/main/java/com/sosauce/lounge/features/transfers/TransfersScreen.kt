@@ -2,10 +2,6 @@
 
 package com.sosauce.lounge.features.transfers
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
-import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +36,7 @@ import com.sosauce.lounge.core.ui.components.CuteListItemDefaults
 import com.sosauce.lounge.core.ui.components.CuteNavigationButtonSurface
 import com.sosauce.lounge.core.ui.components.TonalButton
 import com.sosauce.lounge.core.utils.formatBytes
+import com.sosauce.lounge.core.utils.openFile
 import com.sosauce.nekobites.components.NoXFound
 import com.sosauce.nekobites.components.settings.SettingsIconBadge
 
@@ -100,7 +97,7 @@ fun TransfersScreen(viewModel: TransfersViewModel, onNavigateUp: () -> Unit) {
                     modifier = Modifier
                         .animateItem()
                         .padding(horizontal = 10.dp),
-                    onClick = downloadedUri?.let { { context.openFile(it, transfer.mimeType) } },
+                    onClick = downloadedUri?.let { { context.openFile(it.toUri(), transfer.mimeType) } },
                     shape = CuteListItemDefaults.getItemShape(index, transfers.size),
                     backgroundColor = MaterialTheme.colorScheme.surfaceContainer,
                     leadingContent = {
@@ -183,16 +180,5 @@ private fun TransferProgress.description(): String {
         )
 
         TransferStatus.Failed -> transfer.error ?: stringResource(R.string.transfer_cancelled)
-    }
-}
-
-private fun Context.openFile(uri: String, mimeType: String) {
-    val intent = Intent(Intent.ACTION_VIEW)
-        .setDataAndType(uri.toUri(), mimeType)
-        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    try {
-        startActivity(intent)
-    } catch (_: ActivityNotFoundException) {
-        Toast.makeText(this, R.string.no_app_to_open, Toast.LENGTH_SHORT).show()
     }
 }

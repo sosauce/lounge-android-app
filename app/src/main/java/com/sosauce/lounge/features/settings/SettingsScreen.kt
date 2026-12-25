@@ -90,6 +90,14 @@ fun SettingsScreen(
                     onClick = { onNavigate(Screen.Transfers) }
                 )
             }
+            SettingsGroup(title = stringResource(R.string.my_mac)) {
+                SettingsClickable(
+                    title = stringResource(R.string.mac_connection),
+                    description = stringResource(R.string.mac_connection_description),
+                    icon = R.drawable.laptop_mac,
+                    onClick = { onNavigate(Screen.MacSettings) }
+                )
+            }
             SettingsGroup(title = stringResource(R.string.server)) {
                 SettingsClickable(
                     title = stringResource(R.string.sign_out),

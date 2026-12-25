@@ -4,10 +4,12 @@ import android.content.res.Resources
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import com.sosauce.lounge.R
+import com.sosauce.lounge.core.mac.MacException
+import com.sosauce.lounge.core.mac.MacUnreachableException
 import com.sosauce.lounge.core.network.ApiException
-import kotlinx.coroutines.CancellationException
 import java.io.IOException
 import javax.net.ssl.SSLException
+import kotlinx.coroutines.CancellationException
 
 sealed interface UiText {
     data class Plain(val value: String) : UiText
@@ -28,6 +30,8 @@ fun Throwable.toUiText(): UiText = when (this) {
         else -> UiText.Resource(R.string.error_http, status)
     }
 
+    is MacException -> text
+    is MacUnreachableException -> UiText.Resource(R.string.mac_unreachable)
     is SSLException -> UiText.Resource(R.string.error_certificate)
     is IOException -> UiText.Resource(R.string.error_network)
     else -> UiText.Resource(R.string.error_unexpected)

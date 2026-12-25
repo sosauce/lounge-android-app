@@ -2,17 +2,25 @@ package com.sosauce.lounge.core.di
 
 import com.sosauce.lounge.core.datastore.BrowsePreferences
 import com.sosauce.lounge.core.datastore.preferences
+import com.sosauce.lounge.core.mac.MacClient
+import com.sosauce.lounge.core.mac.MacStore
 import com.sosauce.lounge.core.network.LoungeApi
 import com.sosauce.lounge.core.network.createHttpClient
 import com.sosauce.lounge.core.session.SessionStore
 import com.sosauce.lounge.core.session.TokenCipher
+import com.sosauce.lounge.core.ssh.SshKeyStore
 import com.sosauce.lounge.features.browse.BrowseViewModel
 import com.sosauce.lounge.features.login.LoginViewModel
+import com.sosauce.lounge.features.mac.MacBrowseViewModel
+import com.sosauce.lounge.features.mac.MacSettingsViewModel
 import com.sosauce.lounge.features.picker.FolderPickerViewModel
 import com.sosauce.lounge.features.preview.PreviewViewModel
 import com.sosauce.lounge.features.settings.SettingsViewModel
+import com.sosauce.lounge.features.terminal.TerminalSession
+import com.sosauce.lounge.features.terminal.TerminalViewModel
 import com.sosauce.lounge.features.transfers.Downloader
 import com.sosauce.lounge.features.transfers.DownloadsFolder
+import com.sosauce.lounge.features.transfers.MacTransfers
 import com.sosauce.lounge.features.transfers.TransferManager
 import com.sosauce.lounge.features.transfers.TransferNotifications
 import com.sosauce.lounge.features.transfers.TransferStore
@@ -40,12 +48,17 @@ val appModule = module {
         createHttpClient(OkHttp.create(), sessionStore.session, sessionStore::expire)
     }
     single { LoungeApi(get(), get<SessionStore>().session) }
+    singleOf(::MacStore)
+    single { MacClient(get<MacStore>().connection) }
+    singleOf(::SshKeyStore)
+    singleOf(::TerminalSession)
 
     singleOf(::TransferStore)
     singleOf(::DownloadsFolder)
     singleOf(::TransferNotifications)
     singleOf(::Uploader)
     singleOf(::Downloader)
+    singleOf(::MacTransfers)
     singleOf(::TransferManager)
 
     viewModelOf(::LoginViewModel)
@@ -55,4 +68,7 @@ val appModule = module {
     viewModelOf(::TrashViewModel)
     viewModelOf(::TransfersViewModel)
     viewModelOf(::SettingsViewModel)
+    viewModelOf(::MacBrowseViewModel)
+    viewModelOf(::MacSettingsViewModel)
+    viewModelOf(::TerminalViewModel)
 }

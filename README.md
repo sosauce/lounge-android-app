@@ -6,6 +6,9 @@ Browse folders in a grid or list, search, upload from the file picker or the sha
 `Downloads/Lounge`, preview images, video, audio and PDFs, and manage the trash. Uploads and downloads run in the
 background and resume where they stopped, even if the app is killed.
 
+My Mac connects straight from the phone to a shared folder on your Mac, without going through the server. Its Terminal
+tab opens a shell on the same Mac over SSH.
+
 There is no automatic photo backup.
 
 ## Build
@@ -33,13 +36,49 @@ rejected.
 On Android 17 and newer, Lounge asks for local network access only if the first connection fails, because the system
 can block private addresses silently.
 
+## My Mac
+
+1. On the Mac, open System Settings > General > Sharing, turn on File Sharing and share a folder. In its options, enable
+   Windows File Sharing for your account.
+2. Connect both devices to Tailscale.
+3. In Lounge, open My Mac and enter the Mac's Tailscale name or IP address, the shared folder's name, and your Mac
+   username and password.
+
+- The connection uses SMB 2 or 3 on port 445. Signing is always required, guest access is refused, and traffic is
+  encrypted when the Mac supports it.
+- Deleting is permanent and skips the Mac's Trash. Only empty folders can be deleted, because a server can hide that a
+  folder inside is a link, and deleting its contents would empty the original.
+- Hidden files aren't shown. Search covers the open folder only, and folders can't be downloaded.
+- Uploads never overwrite: a taken name becomes `name (1)`. Unfinished ones are hidden `.lounge-*.part` files, which
+  stay behind if you cancel while the Mac is offline.
+- Connecting to another Mac or shared folder cancels unfinished Mac transfers.
+
+### Terminal
+
+1. On the Mac, open System Settings > General > Sharing and turn on Remote Login for your account.
+2. In My Mac, open the Terminal tab, create a key, and run the command it shows in the Mac's Terminal.
+3. Tap Connect and compare the fingerprint with the one on your Mac before accepting it.
+
+- It uses the address and username from My Mac on port 22. The username must be your account's short name.
+- Opening the tab always asks for your fingerprint or face. It locks again after a minute in the background.
+- The session keeps running in the background, with a notification, until you leave the shell or disconnect.
+- If the Mac's host key changes, Lounge refuses to connect until you forget the old one. Only one Mac's key is
+  remembered, so switching to another address asks you to confirm again.
+
 ## Security
 
 - Only HTTPS is accepted, both when you enter the address and in the network security config.
-- The token is encrypted with AES-256-GCM using a key held in the Android Keystore. The password is never stored.
+- The token is encrypted with AES-256-GCM using a key held in the Android Keystore. The server password is never
+  stored. The Mac password is stored, encrypted with the same key.
 - The token is only sent to the host and port you signed in to.
 - A `401` signs you out. Unfinished transfers continue after you sign back in to the same server.
-- Signing out cancels transfers, revokes the token if the server is reachable, and deletes cached previews.
+- Signing out cancels transfers, revokes the token if the server is reachable, deletes cached previews and
+  removes the saved Mac password.
+- The SSH key is encrypted with its own Android Keystore key, which needs a strong fingerprint or face match for every
+  use, with no PIN fallback. Changing the enrolled fingerprints or face destroys it, and you have to create a new one.
+- Signing out also disconnects the terminal and deletes the SSH key and the remembered host key. Remove the old line from
+  `~/.ssh/authorized_keys` on the Mac yourself.
+- The Terminal tab can't be captured in screenshots or the app switcher.
 - App backup is disabled.
 
 ## What the server must do
@@ -70,9 +109,9 @@ Folders are always listed before files, on top of the order the server returns.
 
 ```
 app/        application, activity, navigation
-core/       API client, session, preferences, theme, shared components
-features/   login, browse, picker, preview, transfers, trash, settings
+core/       API client, Mac client, SSH, session, preferences, theme, shared components
+features/   login, browse, mac, terminal, picker, preview, transfers, trash, settings
 ```
 
 Kotlin, Jetpack Compose with Material 3 Expressive (`material3` 1.5.0), MVVM, Ktor, Coil, Media3, WorkManager,
-DataStore, Navigation 3, Koin, NekoBites and SweetSelect.
+DataStore, Navigation 3, Koin, smbj, sshj, ConnectBot's termlib, NekoBites and SweetSelect.

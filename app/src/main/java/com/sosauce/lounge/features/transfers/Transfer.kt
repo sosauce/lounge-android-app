@@ -10,6 +10,7 @@ data class Transfer(
     val mimeType: String,
     val size: Long,
     val task: TransferTask,
+    val isOnMac: Boolean = false,
     val isDone: Boolean = false,
     val error: String? = null
 )

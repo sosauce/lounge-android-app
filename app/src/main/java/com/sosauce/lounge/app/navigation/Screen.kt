@@ -20,7 +20,16 @@ sealed interface Screen : NavKey {
     ) : Screen
 
     @Serializable
-    data class Preview(val item: Item) : Screen
+    data class Preview(val item: Item, val isOnMac: Boolean = false) : Screen
+
+    @Serializable
+    data class MacFolder(val path: String = "") : Screen
+
+    @Serializable
+    data object MacSettings : Screen
+
+    @Serializable
+    data object MacTerminal : Screen
 
     @Serializable
     data object Trash : Screen

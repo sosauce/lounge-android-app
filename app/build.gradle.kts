@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.biometric.compose)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.ui.compose)
     implementation(libs.coil.compose)
@@ -63,7 +64,10 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.koin.androidx.compose)
     implementation(libs.nekobites)
+    implementation(libs.smbj)
+    implementation(libs.sshj)
     implementation(libs.sweetselect.compose)
+    implementation(libs.termlib)
 
     testImplementation(libs.junit)
     testImplementation(libs.ktor.client.mock)

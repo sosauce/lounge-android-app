@@ -44,7 +44,7 @@ class Uploader(private val api: LoungeApi) {
     }
 }
 
-private class SourceReader(
+class SourceReader(
     private val size: Long,
     private val openSource: () -> InputStream
 ) : Closeable {

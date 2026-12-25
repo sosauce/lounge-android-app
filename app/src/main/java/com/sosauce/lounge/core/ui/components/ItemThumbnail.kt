@@ -28,7 +28,12 @@ import com.sosauce.lounge.core.utils.kind
 fun Item.thumbnailCacheKey(): String = "thumbnail-$id-$updatedAt"
 
 @Composable
-fun ItemThumbnail(item: Item, modifier: Modifier = Modifier, iconSize: Dp = 26.dp) {
+fun ItemThumbnail(
+    item: Item,
+    modifier: Modifier = Modifier,
+    iconSize: Dp = 26.dp,
+    hasThumbnail: Boolean = item.kind.hasThumbnail
+) {
     val kind = item.kind
     val colors = MaterialTheme.colorScheme
     Box(
@@ -43,7 +48,7 @@ fun ItemThumbnail(item: Item, modifier: Modifier = Modifier, iconSize: Dp = 26.d
             tint = if (item.isFolder) colors.onPrimaryContainer else colors.tertiary,
             modifier = Modifier.size(iconSize)
         )
-        if (kind.hasThumbnail) {
+        if (hasThumbnail) {
             val context = LocalContext.current
             val url = LocalSession.current.thumbnailUrl(item.id)
             val request = remember(url, item.updatedAt) {

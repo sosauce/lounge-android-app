@@ -11,11 +11,12 @@ import android.provider.MediaStore
 import androidx.annotation.RequiresApi
 import androidx.core.net.toFile
 import androidx.core.net.toUri
-import kotlinx.coroutines.suspendCancellableCoroutine
+import com.sosauce.lounge.core.utils.numberedNames
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
 import kotlin.coroutines.resume
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 private const val FOLDER_NAME = "Lounge"
 
@@ -78,11 +79,5 @@ class DownloadsFolder(private val context: Context) {
 fun safeFileName(name: String): String =
     name.replace(Regex("[/\\\\\\p{Cntrl}]"), "_").trim('.', ' ').ifEmpty { "file" }
 
-fun availableFile(folder: File, name: String): File {
-    val stem = name.substringBeforeLast('.')
-    val extension = name.substringAfterLast('.', "").let { if (it.isEmpty()) "" else ".$it" }
-    return generateSequence(1) { it + 1 }
-        .map { File(folder, "$stem ($it)$extension") }
-        .let { sequenceOf(File(folder, name)) + it }
-        .first { !it.exists() }
-}
+fun availableFile(folder: File, name: String): File =
+    numberedNames(name).map { File(folder, it) }.first { !it.exists() }

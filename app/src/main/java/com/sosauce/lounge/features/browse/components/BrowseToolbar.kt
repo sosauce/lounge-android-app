@@ -51,8 +51,10 @@ fun BrowseToolbar(
     onNavigateUp: (() -> Unit)?,
     onSort: (Sorting) -> Unit,
     onToggleLayout: () -> Unit,
+    onSearch: () -> Unit,
     onNavigate: (Screen) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenMac: (() -> Unit)? = null
 ) {
     var isSortMenuOpen by remember { mutableStateOf(false) }
     Row(
@@ -70,23 +72,9 @@ fun BrowseToolbar(
                 toolbarContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh
             )
         ) {
-            ToolbarButton(R.drawable.search, stringResource(R.string.search)) { onNavigate(Screen.Search) }
-            ToolbarButton(R.drawable.sort, stringResource(R.string.sort)) { isSortMenuOpen = true }
-            SortMenu(
-                isExpanded = isSortMenuOpen,
-                sorting = sorting,
-                onSort = onSort,
-                onDismiss = { isSortMenuOpen = false }
-            )
-            ToolbarButton(
-                icon = if (isGrid) R.drawable.list_view else R.drawable.grid_view,
-                description = stringResource(if (isGrid) R.string.show_list else R.string.show_grid),
-                onClick = onToggleLayout
-            )
-            BadgedBox(badge = { if (activeTransfers > 0) Badge { Text("$activeTransfers") } }) {
-                ToolbarButton(R.drawable.transfers, stringResource(R.string.transfers)) {
-                    onNavigate(Screen.Transfers)
-                }
+            ToolbarButton(R.drawable.search, stringResource(R.string.search)) { onSearch() }
+            onOpenMac?.let {
+                ToolbarButton(R.drawable.laptop_mac, stringResource(R.string.my_mac), it)
             }
             ToolbarButton(R.drawable.settings, stringResource(R.string.settings)) {
                 onNavigate(Screen.Settings)

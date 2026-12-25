@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.toOffset
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import com.sosauce.lounge.core.network.Item
-import com.sosauce.lounge.core.session.LocalSession
 import com.sosauce.lounge.core.ui.components.thumbnailCacheKey
 
 private const val MAX_ZOOM = 6f
@@ -32,13 +31,12 @@ private const val DOUBLE_TAP_ZOOM = 2.5f
 private const val DECODE_SIZE = 3072
 
 @Composable
-fun ImagePreview(item: Item, onTap: () -> Unit, onError: () -> Unit) {
+fun ImagePreview(item: Item, source: Any, onTap: () -> Unit, onError: () -> Unit) {
     val context = LocalContext.current
-    val url = LocalSession.current.contentUrl(item.id)
-    val request = remember(url) {
+    val request = remember(source) {
         val cacheKey = "content-${item.id}-${item.updatedAt}"
         ImageRequest.Builder(context)
-            .data(url)
+            .data(source)
             .memoryCacheKey(cacheKey)
             .diskCacheKey(cacheKey)
             .placeholderMemoryCacheKey(item.thumbnailCacheKey())

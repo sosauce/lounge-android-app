@@ -48,6 +48,8 @@ import com.sosauce.lounge.core.ui.components.PawLoadingIndicator
 import com.sosauce.lounge.core.ui.components.CuteNavigationButtonSurface
 import com.sosauce.lounge.core.utils.formatBytes
 import com.sosauce.lounge.core.utils.kind
+import com.sosauce.lounge.core.utils.mimeTypeFromName
+import com.sosauce.lounge.core.utils.openFile
 import com.sosauce.lounge.core.utils.rememberDownloadGate
 import com.sosauce.lounge.features.preview.components.ImagePreview
 import com.sosauce.lounge.features.preview.components.MediaControls
@@ -68,6 +70,10 @@ fun PreviewScreen(viewModel: PreviewViewModel, onNavigateUp: () -> Unit) {
         Toast.makeText(context, it.resolve(resources), Toast.LENGTH_SHORT).show()
     }
 
+    ObserveAsEvents(viewModel.filesToOpen) {
+        context.openFile(it, item.mimeType ?: mimeTypeFromName(item.name))
+    }
+
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -76,8 +82,9 @@ fun PreviewScreen(viewModel: PreviewViewModel, onNavigateUp: () -> Unit) {
     ) {
         when (val current = state) {
             PreviewState.Loading -> PawLoadingIndicator()
-            PreviewState.Image -> ImagePreview(
+            is PreviewState.Image -> ImagePreview(
                 item = item,
+                source = current.source,
                 onTap = { areBarsVisible = !areBarsVisible },
                 onError = viewModel::showImageFailure
             )
@@ -108,6 +115,9 @@ fun PreviewScreen(viewModel: PreviewViewModel, onNavigateUp: () -> Unit) {
                 PreviewBar(
                     name = item.name,
                     onNavigateUp = onNavigateUp,
+                    onOpen = viewModel::openInAnotherApp.takeIf {
+                        viewModel.isOnMac && state is PreviewState.Unavailable
+                    },
                     onDownload = { requestDownload(viewModel::download) }
                 )
             }
@@ -128,7 +138,12 @@ private fun FileHero(item: Item, description: String) {
 }
 
 @Composable
-private fun PreviewBar(name: String, onNavigateUp: () -> Unit, onDownload: () -> Unit) {
+private fun PreviewBar(
+    name: String,
+    onNavigateUp: () -> Unit,
+    onOpen: (() -> Unit)?,
+    onDownload: () -> Unit
+) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -152,6 +167,11 @@ private fun PreviewBar(name: String, onNavigateUp: () -> Unit, onDownload: () ->
                         .weight(1f)
                         .basicMarquee()
                 )
+                if (onOpen != null) {
+                    IconButton(onClick = onOpen, shapes = IconButtonDefaults.shapes()) {
+                        Icon(painterResource(R.drawable.open_in_new), stringResource(R.string.open_in_another_app))
+                    }
+                }
                 IconButton(onClick = onDownload, shapes = IconButtonDefaults.shapes()) {
                     Icon(painterResource(R.drawable.download), stringResource(R.string.download))
                 }
